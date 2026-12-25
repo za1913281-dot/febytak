@@ -126,7 +126,7 @@ function headerHTML(showBack) {
     ${showBack ? `<button class="icon-btn" data-act="back" aria-label="رجوع">${I.back}</button>` : ''}
     <a class="brand" href="#/">
       <b>${esc(shopName())}</b>
-      <span>SOIRÉE&nbsp;COLLECTION</span>
+      <span>فى&nbsp;بيتك</span>
     </a>
     <a class="icon-btn" href="#/search" aria-label="بحث">${I.search}</a>
     <a class="icon-btn" href="#/cart" aria-label="السلة">${I.cart}${cartCount() ? `<i class="badge">${cartCount()}</i>` : ''}</a>
