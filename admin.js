@@ -35,6 +35,9 @@ function api(path, opts) {
   });
 }
 const rpc = (fn, args) => api('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(args || {}) });
+const IMG_MAP = Object.assign({}, window.IMGS1 || {}, window.IMGS2 || {});
+const rimg = (n) => (n && IMG_MAP[n]) ? IMG_MAP[n] : n;
+
 
 /* ---------------- lock screen ---------------- */
 function lockHTML(msg) {
@@ -84,7 +87,7 @@ async function loadOrders() {
 }
 async function loadCatalog() {
   const r = await rpc('admin_catalog', { p_hash: A.hash });
-  if (r && r.ok) { A.products = r.products || []; A.settings = r.settings || {}; return true; }
+  if (r && r.ok) { A.products = (r.products || []).map((p) => Object.assign({}, p, { image: rimg(p.image) })); A.settings = r.settings || {}; return true; }
   return false;
 }
 async function loadAll() {
