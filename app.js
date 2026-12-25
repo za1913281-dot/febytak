@@ -71,6 +71,16 @@ function api(path, opts) {
   });
 }
 const rpc = (fn, args) => api('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(args || {}) });
+const IMG_MAP = Object.assign({}, window.IMGS1 || {}, window.IMGS2 || {});
+const rimg = (n) => (n && IMG_MAP[n]) ? IMG_MAP[n] : n;
+function resolveImages(cat) {
+  if (!cat) return cat;
+  (cat.products || []).forEach((p) => { p.image = rimg(p.image); });
+  (cat.categories || []).forEach((c) => { c.image = rimg(c.image); });
+  if (cat.settings) { cat.settings.hero_image = rimg(cat.settings.hero_image); }
+  return cat;
+}
+
 
 /* ---------------- icons ---------------- */
 const I = {
@@ -523,7 +533,7 @@ async function submitOrder(e) {
 async function boot() {
   try {
     const data = await rpc('catalog', {});
-    state.catalog = data || { products: [], categories: [], settings: {} };
+    state.catalog = resolveImages(data || { products: [], categories: [], settings: {} });
   } catch (err) {
     state.error = err;
     state.catalog = { products: [], categories: [], settings: {} };
