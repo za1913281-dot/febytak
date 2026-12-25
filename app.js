@@ -126,7 +126,7 @@ function headerHTML(showBack) {
     ${showBack ? `<button class="icon-btn" data-act="back" aria-label="رجوع">${I.back}</button>` : ''}
     <a class="brand" href="#/">
       <b>${esc(shopName())}</b>
-      <span>فى&nbsp;بيتك</span>
+      <span>كل احتياجات بيتك</span>
     </a>
     <a class="icon-btn" href="#/search" aria-label="بحث">${I.search}</a>
     <a class="icon-btn" href="#/cart" aria-label="السلة">${I.cart}${cartCount() ? `<i class="badge">${cartCount()}</i>` : ''}</a>
@@ -179,7 +179,7 @@ function viewHome() {
   const cats = (state.catalog && state.catalog.categories) || [];
   const all = (state.catalog && state.catalog.products) || [];
   const s = (state.catalog && state.catalog.settings) || {};
-  const heroImg = s.hero_image || 'img-hero.jpg';
+  const heroImg = rimg(s.hero_image || 'flasks-gift.jpg');
   const fresh = all.slice(0, 8);
   const bridal = all.filter((p) => p.cat === 'bridal').slice(0, 4);
   return `${headerHTML(false)}
